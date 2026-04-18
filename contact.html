@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | LUXE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .contact-hero {
+      background: linear-gradient(135deg, #1e1e2a 0%, #2d2f3e 100%);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin: 60px auto;
+    }
+    .contact-info {
+      background: white;
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .contact-info h3 {
+      margin-bottom: 24px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 16px;
+      background: #f8f9fa;
+      border-radius: 16px;
+    }
+    .info-item i {
+      font-size: 1.5rem;
+      color: #c27b3a;
+    }
+    .contact-form {
+      background: white;
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #c27b3a;
+      outline: none;
+    }
+    .map-container {
+      margin-top: 40px;
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav-bar container">
+      <div class="logo">✨ LUXE.</div>
+      <div class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="navLinks">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="shop.html">Shop</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="account.html" id="accountLink">
+    <i class="fas fa-user-circle"></i> 
+    <span id="accountText">Account</span>
+  </a></li>
+</ul>
+      <div class="cart-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="contact-hero">
+    <div class="container">
+      <h1>Get In Touch</h1>
+      <p>We'd love to hear from you</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="info-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Visit Us</strong><br>
+            123 Lagos Island,<br>
+            Lagos, Nigeria
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-phone"></i>
+          <div>
+            <strong>Call Us</strong><br>
+            +234 708 802 8747<br>
+            Mon-Fri, 9am-6pm
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email Us</strong><br>
+            hello@luxe.com<br>
+            support@luxe.com
+          </div>
+        </div>
+        <div class="info-item">
+          <i class="fab fa-whatsapp"></i>
+          <div>
+            <strong>WhatsApp</strong><br>
+            +234 708 802 8747<br>
+            Click to chat
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Subject">
+          </div>
+          <div class="form-group">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send Message →</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3964.037157485202!2d3.376753!3d6.524379!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x103b8b2a9e1c8e8b%3A0x7d9e3e5f1a2b3c4d!2sLagos%2C%20Nigeria!5e0!3m2!1sen!2sng!4v1700000000000!5m2!1sen!2sng" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>LUXE.</h4>
+          <p>Premium essentials for the modern lifestyle.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <p><a href="about.html">About Us</a></p>
+          <p><a href="contact.html">Contact</a></p>
+          <p><a href="#">Shipping Info</a></p>
+          <p><a href="#">Returns</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> +234 708 802 8747</p>
+          <p><i class="fas fa-envelope"></i> hello@luxe.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 LUXE — All rights reserved</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Thank you! We will get back to you within 24 hours.');
+      e.target.reset();
+    });
+  </script>
+  <script>
+  function getCurrentUser() {
+    const userStr = localStorage.getItem('luxe_current_user');
+    if (!userStr) return null;
+    const user = JSON.parse(userStr);
+    const loginTime = new Date(user.loginTime);
+    const now = new Date();
+    const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+    if (hoursDiff > 24) {
+      localStorage.removeItem('luxe_current_user');
+      return null;
+    }
+    return user;
+  }
+
+  function updateAccountButton() {
+    const user = getCurrentUser();
+    const accountText = document.getElementById('accountText');
+    if (user && accountText) {
+      accountText.innerHTML = `<span class="user-avatar-small" style="display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; background:#c27b3a; border-radius:50%; color:white; font-size:0.7rem;">${user.name.charAt(0)}</span> ${user.name.split(' ')[0]}`;
+    } else if (accountText) {
+      accountText.innerHTML = 'Account';
+    }
+  }
+  
+  updateAccountButton();
+</script>
+</body>
+</html>

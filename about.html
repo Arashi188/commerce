@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | LUXE</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    .about-hero h1 {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .about-content {
+      max-width: 800px;
+      margin: 60px auto;
+      text-align: center;
+    }
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin: 60px 0;
+    }
+    .team-member {
+      text-align: center;
+    }
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+      margin: 60px 0;
+    }
+    .value-card {
+      text-align: center;
+      padding: 32px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .value-card i {
+      font-size: 2.5rem;
+      color: #c27b3a;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav-bar container">
+      <div class="logo">✨ LUXE.</div>
+      <div class="nav-toggle" id="navToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="navLinks">
+  <li><a href="index.html">Home</a></li>
+  <li><a href="shop.html">Shop</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="contact.html">Contact</a></li>
+  <li><a href="account.html" id="accountLink">
+    <i class="fas fa-user-circle"></i> 
+    <span id="accountText">Account</span>
+  </a></li>
+</ul>
+      <div class="cart-icon">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </nav>
+  </header>
+
+  <section class="about-hero">
+    <div class="container">
+      <h1>Our Story</h1>
+      <p>Creating luxury experiences since 2020</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="about-content">
+      <p>LUXE was born from a simple idea: everyone deserves access to premium, thoughtfully designed products that elevate daily life. We curate collections that blend timeless elegance with modern functionality.</p>
+      <p>Every item in our store is hand-selected for quality, sustainability, and design excellence. We work directly with artisans and ethical manufacturers to bring you pieces that tell a story.</p>
+      <p>Our commitment to customer satisfaction goes beyond the sale — we're here to ensure your experience is nothing short of exceptional.</p>
+    </div>
+
+    <h2 class="section-title">Our Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <i class="fas fa-gem"></i>
+        <h3>Quality First</h3>
+        <p>We never compromise on materials or craftsmanship</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-leaf"></i>
+        <h3>Sustainability</h3>
+        <p>Eco-friendly practices and ethical sourcing</p>
+      </div>
+      <div class="value-card">
+        <i class="fas fa-heart"></i>
+        <h3>Customer Love</h3>
+        <p>Your satisfaction is our top priority</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Meet The Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Team member">
+        <h3>Sarah Johnson</h3>
+        <p>Founder & CEO</p>
+      </div>
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Team member">
+        <h3>Michael Chen</h3>
+        <p>Creative Director</p>
+      </div>
+      <div class="team-member">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Team member">
+        <h3>Amara Okafor</h3>
+        <p>Operations Lead</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>LUXE.</h4>
+          <p>Premium essentials for the modern lifestyle.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <p><a href="about.html">About Us</a></p>
+          <p><a href="contact.html">Contact</a></p>
+          <p><a href="#">Shipping Info</a></p>
+          <p><a href="#">Returns</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><i class="fas fa-phone"></i> +234 708 802 8747</p>
+          <p><i class="fas fa-envelope"></i> hello@luxe.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2025 LUXE — All rights reserved</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  function getCurrentUser() {
+    const userStr = localStorage.getItem('luxe_current_user');
+    if (!userStr) return null;
+    const user = JSON.parse(userStr);
+    const loginTime = new Date(user.loginTime);
+    const now = new Date();
+    const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+    if (hoursDiff > 24) {
+      localStorage.removeItem('luxe_current_user');
+      return null;
+    }
+    return user;
+  }
+
+  function updateAccountButton() {
+    const user = getCurrentUser();
+    const accountText = document.getElementById('accountText');
+    if (user && accountText) {
+      accountText.innerHTML = `<span class="user-avatar-small" style="display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; background:#c27b3a; border-radius:50%; color:white; font-size:0.7rem;">${user.name.charAt(0)}</span> ${user.name.split(' ')[0]}`;
+    } else if (accountText) {
+      accountText.innerHTML = 'Account';
+    }
+  }
+  
+  updateAccountButton();
+</script>
+</body>
+</html>

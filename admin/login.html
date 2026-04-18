@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | LUXE</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-container { width: 100%; max-width: 480px; }
+    .login-card {
+      background: white;
+      border-radius: 32px;
+      padding: 48px 40px;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .login-header { text-align: center; margin-bottom: 32px; }
+    .login-header .logo { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; display: inline-block; }
+    .form-group { margin-bottom: 24px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e0e0e0;
+      border-radius: 16px;
+      font-size: 1rem;
+    }
+    .form-group input:focus { border-color: #c27b3a; outline: none; }
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: #c27b3a;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .demo-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .demo-btn {
+      padding: 10px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .demo-btn:hover { background: #c27b3a; color: white; }
+    .error-message {
+      background: #fee;
+      color: #c33;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .back-link { text-align: center; margin-top: 24px; }
+    .back-link a { color: #666; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo">✨ LUXE.</div>
+        <h2>Admin Portal</h2>
+        <p>Enter your credentials to continue</p>
+      </div>
+
+      <div class="error-message" id="errorMsg"></div>
+
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="adminEmail" placeholder="admin@luxe.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="login-btn">Login to Dashboard →</button>
+      </form>
+
+      <div class="demo-buttons">
+        <button class="demo-btn" data-email="admin@luxe.com" data-password="admin123">👑 Admin Access</button>
+        <button class="demo-btn" data-email="manager@luxe.com" data-password="manager123">📊 Manager</button>
+        <button class="demo-btn" data-email="editor@luxe.com" data-password="editor123">✏️ Editor</button>
+        <button class="demo-btn" data-email="viewer@luxe.com" data-password="viewer123">👁️ Viewer</button>
+      </div>
+
+      <div class="back-link">
+        <a href="../index.html">← Back to Store</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hardcoded users for testing (bypass Supabase)
+    const USERS = [
+      { email: "admin@luxe.com", password: "admin123", name: "Admin User", role: "admin" },
+      { email: "manager@luxe.com", password: "manager123", name: "Manager User", role: "manager" },
+      { email: "editor@luxe.com", password: "editor123", name: "Editor User", role: "editor" },
+      { email: "viewer@luxe.com", password: "viewer123", name: "Viewer User", role: "viewer" }
+    ];
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('adminEmail').value;
+      const password = document.getElementById('adminPassword').value;
+      
+      const user = USERS.find(u => u.email === email && u.password === password);
+      
+      if (user) {
+        // Store user in localStorage
+        localStorage.setItem('user', JSON.stringify({
+          id: 1,
+          email: user.email,
+          name: user.name,
+          role: user.role,
+          loginTime: new Date().toISOString()
+        }));
+        window.location.href = 'dashboard.html';
+      } else {
+        document.getElementById('errorMsg').textContent = 'Invalid email or password';
+        document.getElementById('errorMsg').style.display = 'block';
+      }
+    });
+
+    document.querySelectorAll('.demo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const email = btn.dataset.email;
+        const password = btn.dataset.password;
+        document.getElementById('adminEmail').value = email;
+        document.getElementById('adminPassword').value = password;
+        document.getElementById('adminLoginForm').dispatchEvent(new Event('submit'));
+      });
+    });
+  </script>
+</body>
+</html>
