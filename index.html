@@ -165,6 +165,17 @@
       <div class="footer-bottom">© 2025 LUXE — All rights reserved</div>
     </div>
   </footer>
+  <!-- Hidden Admin Access (Only you know about this) -->
+<div style="display: none;">
+  <a href="admin/login.html" id="secretAdminLink">.</a>
+</div>
+
+<script>
+  // Double-click the logo to go to admin (another secret method)
+  document.querySelector('.logo')?.addEventListener('dblclick', function(e) {
+    window.location.href = 'admin/login.html';
+  });
+</script>
 
   <script>
     // User Authentication System (must be loaded first)
