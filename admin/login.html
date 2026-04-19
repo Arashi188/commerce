@@ -25,7 +25,7 @@
       box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
     }
     .login-header { text-align: center; margin-bottom: 32px; }
-    .login-header .logo { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; display: inline-block; }
+    .login-header .logo { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; display: inline-block; background: linear-gradient(135deg, #1e1e2a, #2d2f3e); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .form-group { margin-bottom: 24px; }
     .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
     .form-group input {
@@ -108,40 +108,30 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script>
-    // Hardcoded users for testing (bypass Supabase)
-    const USERS = [
-      { email: "admin@luxe.com", password: "admin123", name: "Admin User", role: "admin" },
-      { email: "manager@luxe.com", password: "manager123", name: "Manager User", role: "manager" },
-      { email: "editor@luxe.com", password: "editor123", name: "Editor User", role: "editor" },
-      { email: "viewer@luxe.com", password: "viewer123", name: "Viewer User", role: "viewer" }
-    ];
-
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('adminEmail').value;
       const password = document.getElementById('adminPassword').value;
       
-      const user = USERS.find(u => u.email === email && u.password === password);
-      
-      if (user) {
-        // Store user in localStorage
-        localStorage.setItem('user', JSON.stringify({
-          id: 1,
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          loginTime: new Date().toISOString()
-        }));
-        window.location.href = 'dashboard.html';
-      } else {
-        document.getElementById('errorMsg').textContent = 'Invalid email or password';
+      try {
+        const user = await window.luxeDB.loginUser(email, password);
+        if (user && (user.role === 'admin' || user.role === 'manager' || user.role === 'editor')) {
+          window.location.href = 'dashboard.html';
+        } else {
+          document.getElementById('errorMsg').textContent = 'Access denied. Admin privileges required.';
+          document.getElementById('errorMsg').style.display = 'block';
+        }
+      } catch (error) {
+        document.getElementById('errorMsg').textContent = error.message;
         document.getElementById('errorMsg').style.display = 'block';
       }
     });
 
     document.querySelectorAll('.demo-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const email = btn.dataset.email;
         const password = btn.dataset.password;
         document.getElementById('adminEmail').value = email;

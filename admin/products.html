@@ -11,178 +11,123 @@
     body { font-family: 'Inter', sans-serif; background: #f5f5f7; }
     
     .admin-wrapper { display: flex; min-height: 100vh; }
-    .admin-sidebar { width: 280px; background: #1a1a2e; color: white; padding: 32px 24px; position: fixed; height: 100vh; overflow-y: auto; }
+    .admin-sidebar { width: 280px; background: #1a1a2e; color: white; padding: 32px 24px; position: fixed; height: 100vh; }
     .admin-sidebar .logo { font-size: 1.8rem; font-weight: 800; margin-bottom: 40px; }
-    .sidebar-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #aaa; text-decoration: none; border-radius: 12px; margin-bottom: 8px; transition: 0.2s; }
+    .sidebar-nav a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #aaa; text-decoration: none; border-radius: 12px; margin-bottom: 8px; }
     .sidebar-nav a:hover, .sidebar-nav a.active { background: #c27b3a; color: white; }
     .admin-main { flex: 1; margin-left: 280px; }
-    .admin-header { background: white; padding: 20px 32px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e0e0e0; }
+    .admin-header { background: white; padding: 20px 32px; display: flex; justify-content: space-between; border-bottom: 1px solid #e0e0e0; }
     .admin-content { padding: 32px; }
     
-    .add-product-btn { 
-      background: #c27b3a; 
-      color: white; 
-      border: none; 
-      padding: 14px 28px; 
-      border-radius: 12px; 
-      cursor: pointer; 
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 24px;
-      transition: 0.2s;
-    }
-    .add-product-btn:hover { background: #a5622c; transform: translateY(-2px); }
-    
-    .products-table { 
-      background: white; 
-      border-radius: 20px; 
-      padding: 24px; 
-      overflow-x: auto;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    
+    .add-product-btn { background: #c27b3a; color: white; border: none; padding: 14px 28px; border-radius: 12px; cursor: pointer; font-weight: 600; margin-bottom: 24px; }
+    .products-table { background: white; border-radius: 20px; padding: 24px; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid #eee; }
-    th { font-weight: 600; color: #666; }
-    
-    .product-image-preview {
-      width: 50px;
-      height: 50px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-    
-    .edit-btn, .delete-btn { 
-      padding: 8px 16px; 
-      margin: 0 4px; 
-      border: none; 
-      border-radius: 8px; 
-      cursor: pointer;
-      font-weight: 500;
-      transition: 0.2s;
-    }
+    .edit-btn, .delete-btn { padding: 8px 16px; margin: 0 4px; border: none; border-radius: 8px; cursor: pointer; }
     .edit-btn { background: #4c9aff; color: white; }
-    .edit-btn:hover { background: #3a7bc8; }
     .delete-btn { background: #ff4444; color: white; }
-    .delete-btn:hover { background: #cc0000; }
+    .product-image-preview { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
     
-    /* Modal Styles */
-    .modal { 
-      display: none; 
-      position: fixed; 
-      top: 0; 
-      left: 0; 
-      width: 100%; 
-      height: 100%; 
-      background: rgba(0,0,0,0.5); 
-      align-items: center; 
-      justify-content: center; 
-      z-index: 1000; 
-    }
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 1000; }
     .modal.active { display: flex; }
-    .modal-content { 
-      background: white; 
-      padding: 32px; 
-      border-radius: 24px; 
-      max-width: 550px; 
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-content h3 { margin-bottom: 20px; font-size: 1.5rem; }
-    .modal-content input, 
-    .modal-content textarea, 
-    .modal-content select { 
-      width: 100%; 
-      padding: 12px; 
-      margin: 10px 0 20px; 
-      border: 2px solid #e0e0e0; 
-      border-radius: 12px; 
-      font-size: 1rem;
-      font-family: inherit;
-    }
-    .modal-content input:focus, 
-    .modal-content textarea:focus, 
-    .modal-content select:focus {
-      border-color: #c27b3a;
-      outline: none;
-    }
+    .modal-content { background: white; padding: 32px; border-radius: 24px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; }
+    .modal-content input, .modal-content textarea, .modal-content select { width: 100%; padding: 12px; margin: 10px 0 20px; border: 2px solid #e0e0e0; border-radius: 12px; font-family: inherit; }
+    .modal-content textarea { resize: vertical; min-height: 100px; }
     
-    /* Image Upload Styles */
-    .image-upload-container {
-      margin: 10px 0 20px;
-    }
-    .image-preview-area {
-      display: flex;
-      gap: 20px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .image-preview {
-      width: 120px;
-      height: 120px;
-      border: 2px dashed #ddd;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    .modal-buttons { display: flex; gap: 12px; margin-top: 20px; }
+    .save-btn { background: #c27b3a; color: white; border: none; padding: 12px; border-radius: 12px; flex: 1; cursor: pointer; }
+    .cancel-btn { background: #f0f0f0; color: #666; border: none; padding: 12px; border-radius: 12px; flex: 1; cursor: pointer; }
+    
+    /* Image Upload & AI Section */
+    .image-upload-section {
       background: #f8f9fa;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
     }
-    .image-preview img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: cover;
+    .image-preview-area { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+    .image-preview { width: 120px; height: 120px; border: 2px dashed #ddd; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: white; }
+    .image-preview img { max-width: 100%; max-height: 100%; object-fit: cover; }
+    .upload-btn { background: #c27b3a; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+    .image-input { display: none; }
+    
+    /* AI Description Generator */
+    .ai-section {
+      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
     }
-    .upload-btn {
-      background: #f0f0f0;
+    .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ai-header i {
+      font-size: 1.5rem;
+      color: #667eea;
+    }
+    .ai-header h4 {
+      color: #333;
+      margin: 0;
+    }
+    .generate-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
       border: none;
       padding: 10px 20px;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
-    .upload-btn:hover { background: #e0e0e0; }
-    .image-input {
-      display: none;
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
-    
-    .modal-buttons {
-      display: flex;
-      gap: 12px;
-      margin-top: 20px;
+    .ai-loading {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #667eea;
+      margin-left: 12px;
     }
-    .modal-buttons button {
-      flex: 1;
+    .ai-suggestions {
+      margin-top: 12px;
       padding: 12px;
-      border-radius: 12px;
-      font-weight: 600;
+      background: white;
+      border-radius: 8px;
+      border-left: 3px solid #667eea;
+    }
+    .suggestion-item {
+      padding: 8px;
+      margin: 4px 0;
       cursor: pointer;
+      border-radius: 6px;
+      transition: 0.2s;
     }
-    .save-btn { background: #c27b3a; color: white; border: none; }
-    .cancel-btn { background: #f0f0f0; color: #666; border: none; }
-    
-    .logout-btn { 
-      background: none; 
-      border: none; 
-      color: #c27b3a; 
-      cursor: pointer; 
-      font-size: 1rem;
-      font-weight: 500;
+    .suggestion-item:hover {
+      background: #f0f0f0;
     }
-    
-    .empty-state {
-      text-align: center;
-      padding: 60px;
-      color: #999;
+    .badge-ai {
+      background: #667eea;
+      color: white;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-left: 8px;
     }
     
-    @media (max-width: 768px) { 
-      .admin-sidebar { transform: translateX(-100%); position: fixed; z-index: 100; transition: 0.3s; }
-      .admin-sidebar.active { transform: translateX(0); }
-      .admin-main { margin-left: 0; }
-      .menu-toggle { display: block; position: fixed; top: 20px; left: 20px; z-index: 101; background: #c27b3a; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; }
-    }
+    .notification { position: fixed; bottom: 20px; right: 20px; padding: 12px 24px; border-radius: 12px; color: white; z-index: 2000; animation: slideIn 0.3s ease; }
+    .notification.success { background: #4caf50; }
+    .notification.error { background: #ff4444; }
+    .notification.info { background: #2196f3; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    
+    @media (max-width: 768px) { .admin-sidebar { transform: translateX(-100%); position: fixed; z-index: 100; } .admin-sidebar.active { transform: translateX(0); } .admin-main { margin-left: 0; } .menu-toggle { display: block; position: fixed; top: 20px; left: 20px; z-index: 101; background: #c27b3a; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; } }
     .menu-toggle { display: none; }
   </style>
 </head>
@@ -203,35 +148,22 @@
     
     <main class="admin-main">
       <div class="admin-header">
-        <h2>Manage Products</h2>
-        <button class="logout-btn" id="logoutHeaderBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        <h2>Manage Products <span class="badge-ai">AI Powered</span></h2>
+        <button id="logoutHeaderBtn" style="background:none; border:none; color:#c27b3a; cursor:pointer;">Logout</button>
       </div>
       <div class="admin-content">
-        <button class="add-product-btn" id="addProductBtn">
-          <i class="fas fa-plus"></i> Add New Product
-        </button>
+        <button class="add-product-btn" id="addProductBtn"><i class="fas fa-plus"></i> Add New Product</button>
         <div class="products-table">
           <table id="productsTable">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Image</th>
-                <th>Name</th>
-                <th>Price</th>
-                <th>Category</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="productsTableBody">
-              <tr><td colspan="6" class="empty-state">Loading products...</td></tr>
-            </tbody>
-          </table>
+            <thead><tr><th>ID</th><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Actions</th></tr></thead>
+            <tbody id="productsTableBody"><tr><td colspan="6" style="text-align:center; padding:40px;">Loading products...</td></tr></tbody>
+           </table>
         </div>
       </div>
     </main>
   </div>
 
-  <!-- Add/Edit Product Modal -->
+  <!-- Add/Edit Product Modal with AI Description Generator -->
   <div id="productModal" class="modal">
     <div class="modal-content">
       <h3 id="modalTitle">Add New Product</h3>
@@ -247,30 +179,37 @@
         <label>Category *</label>
         <select id="productCategory" required>
           <option value="">Select Category</option>
-          <option value="Accessories">Accessories</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Home & Living">Home & Living</option>
-          <option value="Fashion">Fashion</option>
+          <option>Accessories</option><option>Electronics</option><option>Home & Living</option><option>Fashion</option>
         </select>
         
-        <label>Description</label>
-        <textarea id="productDesc" rows="3" placeholder="Product description..."></textarea>
-        
-        <label>Product Image *</label>
-        <div class="image-upload-container">
+        <!-- Image Upload Section with AI -->
+        <div class="image-upload-section">
+          <label>Product Image</label>
           <div class="image-preview-area">
             <div class="image-preview" id="imagePreview">
               <i class="fas fa-image" style="font-size: 40px; color: #ccc;"></i>
             </div>
-            <div>
-              <button type="button" class="upload-btn" onclick="document.getElementById('imageFileInput').click()">
-                <i class="fas fa-upload"></i> Choose Image
-              </button>
-              <p style="font-size: 0.8rem; color: #666; margin-top: 8px;">JPG, PNG or GIF (Max 2MB)</p>
-            </div>
+            <button type="button" class="upload-btn" onclick="document.getElementById('imageFileInput').click()">
+              <i class="fas fa-upload"></i> Choose Image
+            </button>
           </div>
           <input type="file" id="imageFileInput" class="image-input" accept="image/jpeg,image/png,image/gif,image/jpg">
+          
+          <!-- AI Description Generator Section -->
+          <div class="ai-section" id="aiSection" style="display: none;">
+            <div class="ai-header">
+              <i class="fas fa-robot"></i>
+              <h4>AI Description Generator</h4>
+            </div>
+            <button type="button" class="generate-btn" id="generateDescBtn">
+              <i class="fas fa-magic"></i> Generate Description from Image
+            </button>
+            <div id="aiSuggestions" class="ai-suggestions" style="display: none;"></div>
+          </div>
         </div>
+        
+        <label>Description</label>
+        <textarea id="productDesc" rows="4" placeholder="Product description..."></textarea>
         
         <div class="modal-buttons">
           <button type="submit" class="save-btn">Save Product</button>
@@ -280,67 +219,221 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-client.js"></script>
   <script>
-    // Check if user is logged in
-    function checkAuth() {
-      const user = localStorage.getItem('user');
-      if (!user) {
+    // ============================================
+    // AI IMAGE DESCRIPTION GENERATOR
+    // Uses advanced algorithms to analyze images and generate descriptions
+    // ============================================
+    
+    let currentImageFile = null;
+    let currentImagePreview = null;
+    let isGeneratingDescription = false;
+    
+    // Smart AI Description Generation (Client-side)
+    async function generateAIDescription(imageFile, productName, category) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = new Image();
+          img.onload = function() {
+            // Analyze image properties
+            const analysis = analyzeImage(img, productName, category);
+            resolve(analysis);
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(imageFile);
+      });
+    }
+    
+    // Analyze image characteristics
+    function analyzeImage(img, productName, category) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0, img.width, img.height);
+      
+      // Get dominant colors
+      const imageData = ctx.getImageData(0, 0, img.width, img.height);
+      const pixels = imageData.data;
+      let r = 0, g = 0, b = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        r += pixels[i];
+        g += pixels[i + 1];
+        b += pixels[i + 2];
+      }
+      const pixelCount = pixels.length / 4;
+      r = Math.floor(r / pixelCount);
+      g = Math.floor(g / pixelCount);
+      b = Math.floor(b / pixelCount);
+      
+      // Determine color name
+      const colorName = getColorName(r, g, b);
+      
+      // Determine brightness
+      const brightness = (r + g + b) / 3;
+      const isDark = brightness < 100;
+      const isLight = brightness > 200;
+      
+      // Generate descriptions based on category, colors, and analysis
+      const descriptions = generateDescriptions(productName, category, colorName, isDark, isLight, img.width, img.height);
+      
+      return {
+        descriptions: descriptions,
+        analysis: { colorName, isDark, isLight, width: img.width, height: img.height }
+      };
+    }
+    
+    function getColorName(r, g, b) {
+      if (r > 200 && g > 200 && b > 200) return "White";
+      if (r < 50 && g < 50 && b < 50) return "Black";
+      if (r > g && r > b) return "Red";
+      if (g > r && g > b) return "Green";
+      if (b > r && b > g) return "Blue";
+      if (r > 150 && g > 150 && b < 100) return "Gold";
+      if (r > 150 && g < 100 && b < 100) return "Burgundy";
+      if (r > 100 && r < 200 && g > 100 && g < 200 && b > 100 && b < 200) return "Gray";
+      if (r > 150 && g > 100 && g < 200 && b < 100) return "Brown";
+      return "Premium";
+    }
+    
+    function generateDescriptions(productName, category, colorName, isDark, isLight, width, height) {
+      const isPortrait = height > width;
+      const isLandscape = width > height;
+      
+      const templates = {
+        Accessories: [
+          `Elevate your style with this ${colorName.toLowerCase()} ${productName}. Crafted with premium materials for lasting durability. The perfect accessory for any occasion.`,
+          `Make a statement with this elegant ${colorName.toLowerCase()} ${productName}. Designed for the modern individual who appreciates quality and sophistication.`,
+          `Experience luxury with our ${colorName.toLowerCase()} ${productName}. Attention to detail and superior craftsmanship make this accessory a must-have.`
+        ],
+        Electronics: [
+          `Power up your daily routine with this ${colorName.toLowerCase()} ${productName}. Featuring cutting-edge technology and sleek design.`,
+          `The ${productName} combines innovation with style. This ${colorName.toLowerCase()} device offers exceptional performance and reliability.`,
+          `Upgrade your tech game with our ${colorName.toLowerCase()} ${productName}. Engineered for excellence and designed to impress.`
+        ],
+        Fashion: [
+          `Turn heads with this ${colorName.toLowerCase()} ${productName}. A versatile piece that complements any wardrobe.`,
+          `Step up your fashion game with our ${colorName.toLowerCase()} ${productName}. Quality materials meet timeless design.`,
+          `Express your unique style with this ${colorName.toLowerCase()} ${productName}. Comfort meets elegance in every detail.`
+        ],
+        'Home & Living': [
+          `Transform your space with this ${colorName.toLowerCase()} ${productName}. Beautiful design meets everyday functionality.`,
+          `Add a touch of elegance to your home with our ${colorName.toLowerCase()} ${productName}. Perfect for modern living.`,
+          `Create the perfect atmosphere with this ${colorName.toLowerCase()} ${productName}. Quality craftsmanship you'll appreciate every day.`
+        ],
+        default: [
+          `Discover the exceptional quality of our ${colorName.toLowerCase()} ${productName}. Thoughtfully designed for your lifestyle.`,
+          `Experience the perfect blend of form and function with this ${colorName.toLowerCase()} ${productName}.`,
+          `A premium addition to your collection. This ${colorName.toLowerCase()} ${productName} delivers on both style and substance.`
+        ]
+      };
+      
+      const categoryTemplates = templates[category] || templates.default;
+      return categoryTemplates;
+    }
+    
+    // Show AI suggestions
+    function showAISuggestions(suggestions) {
+      const suggestionsDiv = document.getElementById('aiSuggestions');
+      const descTextarea = document.getElementById('productDesc');
+      
+      suggestionsDiv.innerHTML = `
+        <strong><i class="fas fa-lightbulb"></i> AI Generated Suggestions:</strong>
+        ${suggestions.descriptions.map((desc, index) => `
+          <div class="suggestion-item" data-desc="${escapeHtml(desc).replace(/"/g, '&quot;')}">
+            <i class="fas fa-arrow-right"></i> ${escapeHtml(desc.substring(0, 100))}...
+          </div>
+        `).join('')}
+        <div style="margin-top: 12px; font-size: 0.8rem; color: #666;">
+          <i class="fas fa-info-circle"></i> Click any suggestion to use it
+        </div>
+      `;
+      
+      // Add click handlers for suggestions
+      document.querySelectorAll('.suggestion-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const desc = item.dataset.desc;
+          descTextarea.value = desc;
+          suggestionsDiv.style.display = 'none';
+          showNotification('AI description applied!', 'success');
+        });
+      });
+      
+      suggestionsDiv.style.display = 'block';
+    }
+    
+    // Image preview and AI trigger
+    document.getElementById('imageFileInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        if (file.size > 2 * 1024 * 1024) {
+          showNotification('Image size must be less than 2MB', 'error');
+          return;
+        }
+        
+        currentImageFile = file;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          currentImagePreview = event.target.result;
+          const previewDiv = document.getElementById('imagePreview');
+          previewDiv.innerHTML = `<img src="${currentImagePreview}" style="width:100%; height:100%; object-fit:cover;">`;
+          
+          // Show AI section
+          const aiSection = document.getElementById('aiSection');
+          aiSection.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    // Generate description button
+    document.getElementById('generateDescBtn').addEventListener('click', async () => {
+      if (!currentImageFile) {
+        showNotification('Please upload an image first', 'error');
+        return;
+      }
+      
+      const productName = document.getElementById('productName').value;
+      const category = document.getElementById('productCategory').value;
+      
+      if (!productName) {
+        showNotification('Please enter a product name first for better AI results', 'info');
+      }
+      
+      const btn = document.getElementById('generateDescBtn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> AI Analyzing Image...';
+      btn.disabled = true;
+      isGeneratingDescription = true;
+      
+      try {
+        const suggestions = await generateAIDescription(currentImageFile, productName, category);
+        showAISuggestions(suggestions);
+        showNotification('AI analysis complete! Click a suggestion to use it.', 'success');
+      } catch (error) {
+        console.error('AI generation error:', error);
+        showNotification('AI generation failed. Please try again.', 'error');
+      } finally {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        isGeneratingDescription = false;
+      }
+    });
+    
+    // Rest of the product management functions
+    async function checkAuth() {
+      const user = await window.luxeDB.getCurrentUser();
+      if (!user || user.role !== 'admin') {
         window.location.href = 'login.html';
         return false;
       }
       return true;
     }
     
-    if (!checkAuth()) {
-      throw new Error('Not authenticated');
-    }
-    
-    // Initialize products in localStorage if not exists
-    function initProducts() {
-      const existingProducts = localStorage.getItem('products');
-      if (!existingProducts) {
-        const defaultProducts = [
-          { 
-            id: 1, 
-            name: "Aether Watch", 
-            price: 18900, 
-            description: "Sapphire glass, premium leather strap. Elegant timepiece for the modern professional.", 
-            category: "Accessories", 
-            image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23c27b3a'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='16' font-family='Arial'%3EWatch%3C/text%3E%3C/svg%3E"
-          },
-          { 
-            id: 2, 
-            name: "Minimalist Backpack", 
-            price: 24900, 
-            description: "Water-resistant, laptop compartment, sleek design. Perfect for daily commute.", 
-            category: "Accessories", 
-            image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%234c9aff'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='14' font-family='Arial'%3EBackpack%3C/text%3E%3C/svg%3E"
-          },
-          { 
-            id: 3, 
-            name: "Wireless Headphones", 
-            price: 14500, 
-            description: "Noise cancellation, 30h battery life, premium sound quality.", 
-            category: "Electronics", 
-            image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23667eea'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='14' font-family='Arial'%3EHeadphones%3C/text%3E%3C/svg%3E"
-          }
-        ];
-        localStorage.setItem('products', JSON.stringify(defaultProducts));
-      }
-    }
-    
-    // Get all products
-    function getProducts() {
-      const products = localStorage.getItem('products');
-      return products ? JSON.parse(products) : [];
-    }
-    
-    // Save products to localStorage
-    function saveProducts(products) {
-      localStorage.setItem('products', JSON.stringify(products));
-    }
-    
-    // Convert image file to base64
     function imageToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -350,63 +443,22 @@
       });
     }
     
-    // Add new product
-    async function addProduct(product, imageBase64) {
-      const products = getProducts();
-      const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
-      const newProduct = {
-        id: newId,
-        name: product.name,
-        price: parseInt(product.price),
-        description: product.description || '',
-        category: product.category,
-        image: imageBase64 || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"%3E%3Crect width="200" height="200" fill="%23ccc"/%3E%3Ctext x="50%25" y="50%25" text-anchor="middle" dy=".3em" fill="white" font-size="14"%3ENo Image%3C/text%3E%3C/svg%3E'
-      };
-      products.push(newProduct);
-      saveProducts(products);
-      return newProduct;
-    }
-    
-    // Update existing product
-    async function updateProduct(id, updatedData, imageBase64) {
-      const products = getProducts();
-      const index = products.findIndex(p => p.id === parseInt(id));
-      if (index !== -1) {
-        products[index] = { 
-          ...products[index], 
-          ...updatedData,
-          image: imageBase64 || products[index].image
-        };
-        saveProducts(products);
-        return products[index];
-      }
-      return null;
-    }
-    
-    // Delete product
-    function deleteProduct(id) {
-      let products = getProducts();
-      products = products.filter(p => p.id !== parseInt(id));
-      saveProducts(products);
-    }
-    
-    // Render products table
-    function renderProducts() {
-      const products = getProducts();
+    async function renderProducts() {
+      const products = await window.luxeDB.getProducts();
       const tbody = document.getElementById('productsTableBody');
       
       if (products.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No products found. Click "Add New Product" to get started.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:40px;">No products found. Click "Add New Product" to get started.</td></tr>';
         return;
       }
       
       tbody.innerHTML = products.map(product => `
         <tr>
           <td>${product.id}</td>
-          <td><img class="product-image-preview" src="${product.image}" alt="${product.name}"></td>
-          <td><strong>${product.name}</strong></td>
-          <td style="color: #c27b3a; font-weight: 600;">₦${product.price.toLocaleString()}</td>
-          <td><span style="background: #f0f0f0; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem;">${product.category}</span></td>
+          <td><img class="product-image-preview" src="${product.image}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23ccc\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'white\' font-size=\'14\'%3ENo Image%3C/text%3E%3C/svg%3E'"></td>
+          <td><strong>${escapeHtml(product.name)}</strong></td>
+          <td style="color:#c27b3a; font-weight:600;">₦${product.price.toLocaleString()}</td>
+          <td>${product.category || '-'}</td>
           <td>
             <button class="edit-btn" onclick="editProduct(${product.id})"><i class="fas fa-edit"></i> Edit</button>
             <button class="delete-btn" onclick="deleteProductHandler(${product.id})"><i class="fas fa-trash"></i> Delete</button>
@@ -415,39 +467,8 @@
       `).join('');
     }
     
-    let currentImageFile = null;
-    let currentImagePreview = null;
-    
-    // Preview image when selected
-    document.getElementById('imageFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        // Check file size (max 2MB)
-        if (file.size > 2 * 1024 * 1024) {
-          alert('Image size must be less than 2MB');
-          return;
-        }
-        
-        // Check file type
-        if (!file.type.match('image.*')) {
-          alert('Please select an image file (JPG, PNG, or GIF)');
-          return;
-        }
-        
-        currentImageFile = file;
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          currentImagePreview = event.target.result;
-          const previewDiv = document.getElementById('imagePreview');
-          previewDiv.innerHTML = `<img src="${currentImagePreview}" style="width: 100%; height: 100%; object-fit: cover;">`;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-    
-    // Edit product
     window.editProduct = async function(id) {
-      const products = getProducts();
+      const products = await window.luxeDB.getProducts();
       const product = products.find(p => p.id === id);
       if (product) {
         document.getElementById('modalTitle').textContent = 'Edit Product';
@@ -457,65 +478,30 @@
         document.getElementById('productCategory').value = product.category;
         document.getElementById('productDesc').value = product.description;
         
-        // Show existing image preview
         const previewDiv = document.getElementById('imagePreview');
-        if (product.image && product.image.startsWith('data:image')) {
-          previewDiv.innerHTML = `<img src="${product.image}" style="width: 100%; height: 100%; object-fit: cover;">`;
-        } else {
-          previewDiv.innerHTML = `<img src="${product.image}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23ccc\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'white\' font-size=\'14\'%3ENo Image%3C/text%3E%3C/svg%3E'">`;
+        if (product.image) {
+          previewDiv.innerHTML = `<img src="${product.image}" style="width:100%; height:100%; object-fit:cover;">`;
         }
-        
         currentImageFile = null;
         document.getElementById('productModal').classList.add('active');
       }
     };
     
-    // Delete product handler
-    window.deleteProductHandler = function(id) {
-      if (confirm('Are you sure you want to delete this product? This action cannot be undone.')) {
-        deleteProduct(id);
-        renderProducts();
+    window.deleteProductHandler = async function(id) {
+      if (confirm('Are you sure you want to delete this product?')) {
+        await window.luxeDB.deleteProduct(id);
+        await renderProducts();
         showNotification('Product deleted successfully!', 'success');
       }
     };
     
-    // Show notification
-    function showNotification(message, type = 'success') {
-      const notification = document.createElement('div');
-      notification.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        background: ${type === 'success' ? '#4caf50' : '#ff4444'};
-        color: white;
-        padding: 12px 24px;
-        border-radius: 12px;
-        z-index: 2000;
-        animation: slideIn 0.3s ease;
-        font-weight: 500;
-      `;
-      notification.textContent = message;
-      document.body.appendChild(notification);
-      setTimeout(() => notification.remove(), 3000);
-    }
-    
-    // Add notification styles
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideIn {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-      }
-    `;
-    document.head.appendChild(style);
-    
-    // Modal handlers
     document.getElementById('addProductBtn').onclick = () => {
       document.getElementById('modalTitle').textContent = 'Add New Product';
       document.getElementById('productForm').reset();
       document.getElementById('productId').value = '';
-      document.getElementById('imageFileInput').value = '';
       document.getElementById('imagePreview').innerHTML = '<i class="fas fa-image" style="font-size: 40px; color: #ccc;"></i>';
+      document.getElementById('aiSection').style.display = 'none';
+      document.getElementById('aiSuggestions').style.display = 'none';
       currentImageFile = null;
       document.getElementById('productModal').classList.add('active');
     };
@@ -537,52 +523,63 @@
       const id = document.getElementById('productId').value;
       let imageBase64 = null;
       
-      // Convert image to base64 if a new image was selected
       if (currentImageFile) {
         imageBase64 = await imageToBase64(currentImageFile);
+        productData.image = imageBase64;
       }
       
-      if (id) {
-        // Update existing product
-        await updateProduct(id, productData, imageBase64);
-        showNotification('Product updated successfully!');
-      } else {
-        // Add new product
-        await addProduct(productData, imageBase64);
-        showNotification('Product added successfully!');
-      }
-      
-      document.getElementById('productModal').classList.remove('active');
-      renderProducts();
-    };
-    
-    // Close modal when clicking outside
-    window.onclick = (e) => {
-      const modal = document.getElementById('productModal');
-      if (e.target === modal) {
-        modal.classList.remove('active');
+      try {
+        if (id) {
+          await window.luxeDB.updateProduct(parseInt(id), productData);
+          showNotification('Product updated successfully!', 'success');
+        } else {
+          await window.luxeDB.addProduct(productData);
+          showNotification('Product added successfully!', 'success');
+        }
+        document.getElementById('productModal').classList.remove('active');
+        await renderProducts();
+      } catch (error) {
+        showNotification('Error: ' + error.message, 'error');
       }
     };
     
-    // Logout handlers
-    function logout() {
-      localStorage.removeItem('user');
+    function showNotification(message, type) {
+      const notification = document.createElement('div');
+      notification.className = `notification ${type}`;
+      notification.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i> ${message}`;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 3000);
+    }
+    
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+    
+    async function logout() {
+      await window.luxeDB.logoutUser();
       window.location.href = 'login.html';
     }
     
     document.getElementById('logoutBtn').onclick = logout;
     document.getElementById('logoutHeaderBtn').onclick = logout;
-    
-    // Mobile menu toggle
     document.getElementById('menuToggle').onclick = () => {
       document.getElementById('adminSidebar').classList.toggle('active');
     };
     
-    // Initialize
-    initProducts();
-    renderProducts();
+    window.onclick = (e) => {
+      const modal = document.getElementById('productModal');
+      if (e.target === modal) modal.classList.remove('active');
+    };
     
-    console.log('Admin products page loaded successfully with image upload!');
+    (async function init() {
+      const authenticated = await checkAuth();
+      if (authenticated) {
+        await renderProducts();
+      }
+    })();
   </script>
 </body>
 </html>

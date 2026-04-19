@@ -1,3 +1,8 @@
+// ============================================
+// MAIN FRONTEND JAVASCRIPT
+// Handles homepage, shop page, and product display
+// ============================================
+
 // Mobile Navigation Toggle
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
@@ -11,7 +16,10 @@ if (navToggle) {
 // WhatsApp Configuration
 const WHATSAPP_NUMBER = '2347088028747';
 
-// Hero Slider Functionality
+// ============================================
+// HERO SLIDER FUNCTIONALITY
+// ============================================
+
 let currentSlide = 0;
 let autoInterval;
 const slides = document.querySelectorAll('.slide');
@@ -85,26 +93,45 @@ if (prevBtn && nextBtn && slides.length) {
   }
 }
 
+// ============================================
+// PRODUCT DISPLAY FUNCTIONS
+// ============================================
+
+// Escape HTML to prevent XSS
+function escapeHtml(text) {
+  if (!text) return '';
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 // Load Featured Products on Homepage
 async function loadFeaturedProducts() {
-  const products = await window.supabaseAPI.getProducts();
+  const products = await window.luxeDB.getProducts();
   const featuredGrid = document.getElementById('featuredProducts');
   
-  if (featuredGrid && products.length) {
-    featuredGrid.innerHTML = products.slice(0, 6).map(product => `
+  if (featuredGrid) {
+    const featuredProducts = products.slice(0, 6);
+    
+    if (featuredProducts.length === 0) {
+      featuredGrid.innerHTML = '<div style="text-align:center; padding:60px;">No products available. Check back soon!</div>';
+      return;
+    }
+    
+    featuredGrid.innerHTML = featuredProducts.map(product => `
       <div class="product-card fade-in">
-        <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+        <img class="product-img" src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23ccc\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'white\' font-size=\'14\'%3ENo Image%3C/text%3E%3C/svg%3E'">
         <div class="product-info">
-          <div class="product-name">${product.name}</div>
+          <div class="product-name">${escapeHtml(product.name)}</div>
           <div class="product-price">₦${product.price.toLocaleString()}</div>
-          <div class="product-desc">${product.description.substring(0, 60)}${product.description.length > 60 ? '...' : ''}</div>
+          <div class="product-desc">${escapeHtml(product.description?.substring(0, 60) || '')}${product.description?.length > 60 ? '...' : ''}</div>
           <div class="whatsapp-row">
             <div class="qty-selector">
               <button class="qty-minus" data-id="${product.id}">−</button>
               <span class="qty-val" data-id="${product.id}">1</span>
               <button class="qty-plus" data-id="${product.id}">+</button>
             </div>
-            <button class="btn-wa buy-wa" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}">
+            <button class="btn-wa buy-wa" data-id="${product.id}" data-name="${escapeHtml(product.name)}" data-price="${product.price}">
               <i class="fab fa-whatsapp"></i> Buy
             </button>
           </div>
@@ -118,36 +145,46 @@ async function loadFeaturedProducts() {
 
 // Load All Products for Shop Page
 async function loadAllProducts() {
-  let products = await window.supabaseAPI.getProducts();
+  let products = await window.luxeDB.getProducts();
   const category = document.getElementById('categoryFilter')?.value || 'all';
   const sort = document.getElementById('sortFilter')?.value || 'default';
-  const maxPrice = parseInt(document.getElementById('priceFilter')?.value || 50000);
+  const maxPrice = parseInt(document.getElementById('priceFilter')?.value || 100000);
   
-  let filtered = products.filter(p => (category === 'all' || p.category === category) && p.price <= maxPrice);
+  // Filter products
+  let filtered = products.filter(p => {
+    const matchesCategory = category === 'all' || p.category === category;
+    const matchesPrice = p.price <= maxPrice;
+    return matchesCategory && matchesPrice;
+  });
   
-  if (sort === 'price-asc') filtered.sort((a,b) => a.price - b.price);
-  else if (sort === 'price-desc') filtered.sort((a,b) => b.price - a.price);
-  else if (sort === 'name-asc') filtered.sort((a,b) => a.name.localeCompare(b.name));
+  // Sort products
+  if (sort === 'price-asc') {
+    filtered.sort((a, b) => a.price - b.price);
+  } else if (sort === 'price-desc') {
+    filtered.sort((a, b) => b.price - a.price);
+  } else if (sort === 'name-asc') {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
   
   const grid = document.getElementById('allProducts');
   if (grid) {
     if (filtered.length === 0) {
-      grid.innerHTML = '<div style="text-align:center; padding:60px;">No products found. Try adjusting your filters.</div>';
+      grid.innerHTML = '<div class="no-products" style="text-align:center; padding:60px; grid-column:1/-1;"><i class="fas fa-box-open" style="font-size:48px; color:#ccc; margin-bottom:16px; display:block;"></i>No products found. Try adjusting your filters.</div>';
     } else {
       grid.innerHTML = filtered.map(product => `
         <div class="product-card fade-in">
-          <img class="product-img" src="${product.image}" alt="${product.name}" loading="lazy">
+          <img class="product-img" src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\' viewBox=\'0 0 200 200\'%3E%3Crect width=\'200\' height=\'200\' fill=\'%23ccc\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'white\' font-size=\'14\'%3ENo Image%3C/text%3E%3C/svg%3E'">
           <div class="product-info">
-            <div class="product-name">${product.name}</div>
+            <div class="product-name">${escapeHtml(product.name)}</div>
             <div class="product-price">₦${product.price.toLocaleString()}</div>
-            <div class="product-desc">${product.description}</div>
+            <div class="product-desc">${escapeHtml(product.description?.substring(0, 80) || '')}${product.description?.length > 80 ? '...' : ''}</div>
             <div class="whatsapp-row">
               <div class="qty-selector">
                 <button class="qty-minus" data-id="${product.id}">−</button>
                 <span class="qty-val" data-id="${product.id}">1</span>
                 <button class="qty-plus" data-id="${product.id}">+</button>
               </div>
-              <button class="btn-wa buy-wa" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}">
+              <button class="btn-wa buy-wa" data-id="${product.id}" data-name="${escapeHtml(product.name)}" data-price="${product.price}">
                 <i class="fab fa-whatsapp"></i> Buy on WhatsApp
               </button>
             </div>
@@ -160,10 +197,12 @@ async function loadAllProducts() {
   
   // Update price display
   const priceValue = document.getElementById('priceValue');
-  if (priceValue && maxPrice === 50000) {
-    priceValue.textContent = '₦50,000+';
-  } else if (priceValue) {
-    priceValue.textContent = `₦${maxPrice.toLocaleString()}`;
+  if (priceValue) {
+    if (maxPrice >= 100000) {
+      priceValue.textContent = '₦100,000+';
+    } else {
+      priceValue.textContent = `₦${maxPrice.toLocaleString()}`;
+    }
   }
 }
 
@@ -207,16 +246,55 @@ function attachWhatsAppHandlers() {
   });
 }
 
-// Intersection Observer for fade-in animations
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
+// ============================================
+// CART FUNCTIONALITY
+// ============================================
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const cartCountEl = document.getElementById('cartCount');
+  if (cartCountEl) cartCountEl.textContent = count;
+}
 
-// Newsletter Form
+function addToCart(productId, productName, productPrice, quantity) {
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const existingItem = cart.find(item => item.id === productId);
+  
+  if (existingItem) {
+    existingItem.quantity += quantity;
+  } else {
+    cart.push({
+      id: productId,
+      name: productName,
+      price: productPrice,
+      quantity: quantity
+    });
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+  alert(`${productName} added to cart!`);
+}
+
+// ============================================
+// USER ACCOUNT BUTTON
+// ============================================
+
+async function updateAccountButton() {
+  const user = await window.luxeDB.getCurrentUser();
+  const accountText = document.getElementById('accountText');
+  if (user && accountText) {
+    accountText.innerHTML = `<span style="display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; background:#c27b3a; border-radius:50%; color:white; font-size:0.7rem; margin-right:6px;">${user.name.charAt(0)}</span> ${user.name.split(' ')[0]}`;
+  } else if (accountText) {
+    accountText.innerHTML = 'Account';
+  }
+}
+
+// ============================================
+// NEWSLETTER FORM
+// ============================================
+
 const newsletterForm = document.getElementById('newsletterForm');
 if (newsletterForm) {
   newsletterForm.addEventListener('submit', (e) => {
@@ -226,8 +304,22 @@ if (newsletterForm) {
   });
 }
 
-// Initialize page-specific functions
+// ============================================
+// INTERSECTION OBSERVER (Fade-in animations)
+// ============================================
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+// ============================================
+// INITIALIZATION
+// ============================================
+
 document.addEventListener('DOMContentLoaded', async () => {
+  // Load products based on current page
   if (document.getElementById('featuredProducts')) {
     await loadFeaturedProducts();
   }
@@ -246,7 +338,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (sortFilter) sortFilter.addEventListener('change', loadAllProducts);
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
-        if (priceFilter) priceFilter.value = 50000;
+        if (priceFilter) priceFilter.value = 100000;
         if (categoryFilter) categoryFilter.value = 'all';
         if (sortFilter) sortFilter.value = 'default';
         loadAllProducts();
@@ -254,15 +346,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
   
-  // Update cart count (simple implementation)
-  const cartCount = document.getElementById('cartCount');
-  if (cartCount) {
-    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-    cartCount.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-  }
+  // Update cart count and account button
+  updateCartCount();
+  await updateAccountButton();
+  
+  // Observe fade-in elements
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 });
 
-// Secret admin access (Ctrl+Shift+A)
+// ============================================
+// SECRET ADMIN ACCESS (Ctrl+Shift+A)
+// ============================================
+
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && e.shiftKey && e.key === 'A') {
     window.location.href = 'admin/login.html';
