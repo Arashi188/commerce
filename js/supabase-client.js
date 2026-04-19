@@ -4,19 +4,38 @@
 // ============================================
 
 // TODO: Replace these with your values from Supabase Dashboard
-// Go to: Project Settings → API → Project URL and anon public key
-const SUPABASE_URL = 'https://fxrvhjqlbpaqigsucvxc.supabase.co';     // ← CHANGE THIS
-const SUPABASE_ANON_KEY = 'sb_publishable_lDQoeR4v1gS21OKdNFmNEw_z-ohzUpz';                 // ← CHANGE THIS
+const SUPABASE_URL = 'https://fxrvhjqlbpaqigsucvxc.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_lDQoeR4v1gS21OKdNFmNEw_z-ohzUpz';
 
-// Initialize Supabase client
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Wait for Supabase to load
+let supabase = null;
+
+// Initialize Supabase when the library is ready
+function initSupabase() {
+  if (typeof window.supabase !== 'undefined' && window.supabase.createClient) {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    console.log('✅ Supabase initialized successfully');
+    return true;
+  } else {
+    console.error('❌ Supabase library not loaded yet');
+    return false;
+  }
+}
+
+// Try to initialize immediately
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initSupabase);
+} else {
+  initSupabase();
+}
 
 // ============================================
 // PRODUCTS CRUD OPERATIONS
 // ============================================
 
 // Get all products
-async function getProducts() {
+window.getProducts = async function() {
+  if (!supabase) return [];
   try {
     const { data, error } = await supabase
       .from('products')
@@ -29,27 +48,11 @@ async function getProducts() {
     console.error('Error fetching products:', error);
     return [];
   }
-}
-
-// Get single product by ID
-async function getProductById(id) {
-  try {
-    const { data, error } = await supabase
-      .from('products')
-      .select('*')
-      .eq('id', id)
-      .single();
-    
-    if (error) throw error;
-    return data;
-  } catch (error) {
-    console.error('Error fetching product:', error);
-    return null;
-  }
-}
+};
 
 // Add new product
-async function addProduct(product) {
+window.addProduct = async function(product) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { data, error } = await supabase
       .from('products')
@@ -68,10 +71,11 @@ async function addProduct(product) {
     console.error('Error adding product:', error);
     throw error;
   }
-}
+};
 
-// Update existing product
-async function updateProduct(id, product) {
+// Update product
+window.updateProduct = async function(id, product) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { data, error } = await supabase
       .from('products')
@@ -91,10 +95,11 @@ async function updateProduct(id, product) {
     console.error('Error updating product:', error);
     throw error;
   }
-}
+};
 
 // Delete product
-async function deleteProduct(id) {
+window.deleteProduct = async function(id) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { error } = await supabase
       .from('products')
@@ -107,14 +112,14 @@ async function deleteProduct(id) {
     console.error('Error deleting product:', error);
     throw error;
   }
-}
+};
 
 // ============================================
 // ORDERS CRUD OPERATIONS
 // ============================================
 
-// Get all orders
-async function getOrders() {
+window.getOrders = async function() {
+  if (!supabase) return [];
   try {
     const { data, error } = await supabase
       .from('orders')
@@ -127,27 +132,10 @@ async function getOrders() {
     console.error('Error fetching orders:', error);
     return [];
   }
-}
+};
 
-// Get orders for specific user
-async function getUserOrders(userEmail) {
-  try {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('*')
-      .eq('customer_email', userEmail)
-      .order('date', { ascending: false });
-    
-    if (error) throw error;
-    return data || [];
-  } catch (error) {
-    console.error('Error fetching user orders:', error);
-    return [];
-  }
-}
-
-// Update order status
-async function updateOrderStatus(id, status) {
+window.updateOrderStatus = async function(id, status) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { error } = await supabase
       .from('orders')
@@ -160,37 +148,14 @@ async function updateOrderStatus(id, status) {
     console.error('Error updating order:', error);
     throw error;
   }
-}
-
-// Create new order
-async function createOrder(order) {
-  try {
-    const { data, error } = await supabase
-      .from('orders')
-      .insert([{
-        customer: order.customer,
-        customer_email: order.customer_email || 'guest@example.com',
-        total: order.total,
-        items: order.items,
-        status: 'pending',
-        date: new Date().toISOString().split('T')[0]
-      }])
-      .select();
-    
-    if (error) throw error;
-    return data[0];
-  } catch (error) {
-    console.error('Error creating order:', error);
-    throw error;
-  }
-}
+};
 
 // ============================================
-// USER AUTHENTICATION (using your users table)
+// USER AUTHENTICATION
 // ============================================
 
-// Login user
-async function loginUser(email, password) {
+window.loginUser = async function(email, password) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { data, error } = await supabase
       .from('users')
@@ -203,7 +168,6 @@ async function loginUser(email, password) {
       throw new Error('Invalid email or password');
     }
     
-    // Create session
     const session = {
       id: data.id,
       email: data.email,
@@ -218,57 +182,9 @@ async function loginUser(email, password) {
     console.error('Login error:', error);
     throw error;
   }
-}
+};
 
-// Register new user
-async function registerUser(userData) {
-  try {
-    // Check if user already exists
-    const { data: existing } = await supabase
-      .from('users')
-      .select('email')
-      .eq('email', userData.email)
-      .single();
-    
-    if (existing) {
-      throw new Error('User already exists with this email');
-    }
-    
-    // Create new user
-    const { data, error } = await supabase
-      .from('users')
-      .insert([{
-        email: userData.email,
-        password: userData.password,
-        name: userData.name,
-        role: 'customer',
-        phone: userData.phone || '',
-        address: userData.address || '',
-        created_at: new Date().toISOString()
-      }])
-      .select();
-    
-    if (error) throw error;
-    
-    // Auto-login after registration
-    const session = {
-      id: data[0].id,
-      email: data[0].email,
-      name: data[0].name,
-      role: 'customer',
-      loginTime: new Date().toISOString()
-    };
-    
-    localStorage.setItem('luxe_current_user', JSON.stringify(session));
-    return session;
-  } catch (error) {
-    console.error('Registration error:', error);
-    throw error;
-  }
-}
-
-// Get current logged in user
-async function getCurrentUser() {
+window.getCurrentUser = async function() {
   const userStr = localStorage.getItem('luxe_current_user');
   if (!userStr) return null;
   
@@ -277,32 +193,29 @@ async function getCurrentUser() {
   const now = new Date();
   const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
   
-  // Session expires after 24 hours
   if (hoursDiff > 24) {
     localStorage.removeItem('luxe_current_user');
     return null;
   }
   
   return user;
-}
+};
 
-// Logout user
-async function logoutUser() {
+window.logoutUser = async function() {
   localStorage.removeItem('luxe_current_user');
-}
+};
 
-// Check if user is admin
-async function isAdmin() {
-  const user = await getCurrentUser();
+window.isAdmin = async function() {
+  const user = await window.getCurrentUser();
   return user && user.role === 'admin';
-}
+};
 
 // ============================================
 // USER MANAGEMENT (Admin only)
 // ============================================
 
-// Get all users (admin only)
-async function getAllUsers() {
+window.getAllUsers = async function() {
+  if (!supabase) return [];
   try {
     const { data, error } = await supabase
       .from('users')
@@ -315,10 +228,10 @@ async function getAllUsers() {
     console.error('Error fetching users:', error);
     return [];
   }
-}
+};
 
-// Create new user (admin only)
-async function createUser(userData) {
+window.createUser = async function(userData) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { data, error } = await supabase
       .from('users')
@@ -339,10 +252,10 @@ async function createUser(userData) {
     console.error('Error creating user:', error);
     throw error;
   }
-}
+};
 
-// Update user role (admin only)
-async function updateUserRole(userId, role) {
+window.updateUserRole = async function(userId, role) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { error } = await supabase
       .from('users')
@@ -355,10 +268,10 @@ async function updateUserRole(userId, role) {
     console.error('Error updating user role:', error);
     throw error;
   }
-}
+};
 
-// Delete user (admin only)
-async function deleteUser(userId) {
+window.deleteUser = async function(userId) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
     const { error } = await supabase
       .from('users')
@@ -371,12 +284,12 @@ async function deleteUser(userId) {
     console.error('Error deleting user:', error);
     throw error;
   }
-}
+};
 
-// Update user profile
-async function updateUserProfile(userData) {
+window.updateUserProfile = async function(userData) {
+  if (!supabase) throw new Error('Supabase not initialized');
   try {
-    const currentUser = await getCurrentUser();
+    const currentUser = await window.getCurrentUser();
     if (!currentUser) throw new Error('Not logged in');
     
     const { error } = await supabase
@@ -390,7 +303,6 @@ async function updateUserProfile(userData) {
     
     if (error) throw error;
     
-    // Update session
     currentUser.name = userData.name;
     localStorage.setItem('luxe_current_user', JSON.stringify(currentUser));
     
@@ -399,39 +311,25 @@ async function updateUserProfile(userData) {
     console.error('Error updating profile:', error);
     throw error;
   }
-}
-
-// ============================================
-// EXPORT FUNCTIONS FOR GLOBAL USE
-// ============================================
-
-window.luxeDB = {
-  // Products
-  getProducts,
-  getProductById,
-  addProduct,
-  updateProduct,
-  deleteProduct,
-  
-  // Orders
-  getOrders,
-  getUserOrders,
-  updateOrderStatus,
-  createOrder,
-  
-  // Auth
-  loginUser,
-  registerUser,
-  getCurrentUser,
-  logoutUser,
-  isAdmin,
-  
-  // User Management
-  getAllUsers,
-  createUser,
-  updateUserRole,
-  deleteUser,
-  updateUserProfile
 };
 
-console.log('✅ Supabase client loaded successfully!');
+// For backward compatibility
+window.luxeDB = {
+  getProducts: window.getProducts,
+  addProduct: window.addProduct,
+  updateProduct: window.updateProduct,
+  deleteProduct: window.deleteProduct,
+  getOrders: window.getOrders,
+  updateOrderStatus: window.updateOrderStatus,
+  loginUser: window.loginUser,
+  getCurrentUser: window.getCurrentUser,
+  logoutUser: window.logoutUser,
+  isAdmin: window.isAdmin,
+  getAllUsers: window.getAllUsers,
+  createUser: window.createUser,
+  updateUserRole: window.updateUserRole,
+  deleteUser: window.deleteUser,
+  updateUserProfile: window.updateUserProfile
+};
+
+console.log('✅ Supabase client loaded. Functions available:', Object.keys(window.luxeDB));

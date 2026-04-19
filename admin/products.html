@@ -444,7 +444,7 @@
     }
     
     async function renderProducts() {
-      const products = await window.luxeDB.getProducts();
+      const products = await window.getProducts();
       const tbody = document.getElementById('productsTableBody');
       
       if (products.length === 0) {
@@ -468,7 +468,7 @@
     }
     
     window.editProduct = async function(id) {
-      const products = await window.luxeDB.getProducts();
+      const products = await window.getProducts();
       const product = products.find(p => p.id === id);
       if (product) {
         document.getElementById('modalTitle').textContent = 'Edit Product';
@@ -489,7 +489,7 @@
     
     window.deleteProductHandler = async function(id) {
       if (confirm('Are you sure you want to delete this product?')) {
-        await window.luxeDB.deleteProduct(id);
+        await window.deleteProduct(id);
         await renderProducts();
         showNotification('Product deleted successfully!', 'success');
       }
@@ -530,10 +530,10 @@
       
       try {
         if (id) {
-          await window.luxeDB.updateProduct(parseInt(id), productData);
+          await window.updateProduct(parseInt(id), productData);
           showNotification('Product updated successfully!', 'success');
         } else {
-          await window.luxeDB.addProduct(productData);
+          await window.addProduct(productData);
           showNotification('Product added successfully!', 'success');
         }
         document.getElementById('productModal').classList.remove('active');

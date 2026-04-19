@@ -111,22 +111,38 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/supabase-client.js"></script>
   <script>
+    // Wait for scripts to load
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Page loaded, checking for loginUser function...');
+      console.log('window.loginUser exists?', typeof window.loginUser);
+      console.log('window.luxeDB exists?', typeof window.luxeDB);
+    });
+
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('adminEmail').value;
       const password = document.getElementById('adminPassword').value;
+      const errorMsg = document.getElementById('errorMsg');
+      
+      // Check if loginUser function exists
+      if (typeof window.loginUser !== 'function') {
+        errorMsg.textContent = 'Error: Authentication system not loaded. Please refresh the page.';
+        errorMsg.style.display = 'block';
+        console.error('loginUser function not found!');
+        return;
+      }
       
       try {
-        const user = await window.luxeDB.loginUser(email, password);
+        const user = await window.loginUser(email, password);
         if (user && (user.role === 'admin' || user.role === 'manager' || user.role === 'editor')) {
           window.location.href = 'dashboard.html';
         } else {
-          document.getElementById('errorMsg').textContent = 'Access denied. Admin privileges required.';
-          document.getElementById('errorMsg').style.display = 'block';
+          errorMsg.textContent = 'Access denied. Admin privileges required.';
+          errorMsg.style.display = 'block';
         }
       } catch (error) {
-        document.getElementById('errorMsg').textContent = error.message;
-        document.getElementById('errorMsg').style.display = 'block';
+        errorMsg.textContent = error.message;
+        errorMsg.style.display = 'block';
       }
     });
 
