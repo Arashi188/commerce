@@ -63,25 +63,34 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/supabase-client.js"></script>
   <script>
-    const user = window.getCurrentUser();
-    if (!user) window.location.href = 'login.html';
-    document.getElementById('userName').textContent = user.name;
-    document.getElementById('userAvatar').textContent = user.name.charAt(0);
-    
-    async function loadDashboard() {
-      const products = await window.getProducts();
-      const orders = await window.getOrders();
-      document.getElementById('totalProducts').textContent = products.length;
-      document.getElementById('totalOrders').textContent = orders.length;
-      document.getElementById('totalRevenue').textContent = `₦${orders.reduce((s, o) => s + o.total, 0).toLocaleString()}`;
-      document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'pending').length;
-      document.getElementById('ordersTableBody').innerHTML = orders.slice(-5).reverse().map(o => `<tr><td>#${o.id}</td><td>${o.customer}</td><td>₦${o.total.toLocaleString()}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${o.date}</td></tr>`).join('');
-    }
-    function logout() { window.logoutUser(); window.location.href = 'login.html'; }
-    document.getElementById('logoutBtn').onclick = logout;
-    document.getElementById('logoutHeaderBtn').onclick = logout;
-    document.getElementById('menuToggle').onclick = () => document.getElementById('adminSidebar').classList.toggle('active');
-    loadDashboard();
+    // Wait for functions to load
+    setTimeout(async function() {
+      const user = typeof window.getCurrentUser === 'function' ? window.getCurrentUser() : null;
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userAvatar').textContent = user.name.charAt(0);
+      
+      async function loadDashboard() {
+        if (typeof window.getProducts !== 'function') return;
+        const products = await window.getProducts();
+        const orders = await window.getOrders();
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalOrders').textContent = orders.length;
+        document.getElementById('totalRevenue').textContent = `₦${orders.reduce((s, o) => s + (o.total || 0), 0).toLocaleString()}`;
+        document.getElementById('pendingOrders').textContent = orders.filter(o => o.status === 'pending').length;
+        document.getElementById('ordersTableBody').innerHTML = orders.slice(-5).reverse().map(o => `<tr><td>#${o.id}</td><td>${o.customer}</td><td>₦${(o.total || 0).toLocaleString()}</td><td><span class="status-badge status-${o.status}">${o.status}</span></td><td>${o.date}</td>`).join('');
+      }
+      
+      await loadDashboard();
+      
+      function logout() { if (typeof window.logoutUser === 'function') window.logoutUser(); window.location.href = 'login.html'; }
+      document.getElementById('logoutBtn').onclick = logout;
+      document.getElementById('logoutHeaderBtn').onclick = logout;
+      document.getElementById('menuToggle').onclick = () => document.getElementById('adminSidebar').classList.toggle('active');
+    }, 1000);
   </script>
 </body>
 </html>

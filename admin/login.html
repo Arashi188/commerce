@@ -1,60 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | LUXE</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .login-container { width: 100%; max-width: 480px; }
-    .login-card { background: white; border-radius: 32px; padding: 48px 40px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); }
-    .login-header { text-align: center; margin-bottom: 32px; }
-    .login-header .logo { font-size: 2.5rem; font-weight: 800; margin-bottom: 16px; background: linear-gradient(135deg, #1e1e2a, #2d2f3e); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .form-group { margin-bottom: 24px; }
-    .form-group input { width: 100%; padding: 14px 16px; border: 2px solid #e0e0e0; border-radius: 16px; font-size: 1rem; }
-    .form-group input:focus { border-color: #c27b3a; outline: none; }
-    .login-btn { width: 100%; padding: 14px; background: #c27b3a; color: white; border: none; border-radius: 16px; font-weight: 600; cursor: pointer; }
-    .demo-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 24px; }
-    .demo-btn { padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; cursor: pointer; }
-    .demo-btn:hover { background: #c27b3a; color: white; }
-    .error-message { background: #fee; color: #c33; padding: 12px; border-radius: 12px; margin-bottom: 20px; display: none; }
-    .back-link { text-align: center; margin-top: 24px; }
-    .back-link a { color: #666; text-decoration: none; }
-  </style>
-</head>
-<body>
-  <div class="login-container">
-    <div class="login-card">
-      <div class="login-header"><div class="logo">✨ LUXE.</div><h2>Admin Portal</h2><p>Enter your credentials</p></div>
-      <div class="error-message" id="errorMsg"></div>
-      <form id="adminLoginForm">
-        <div class="form-group"><input type="email" id="adminEmail" placeholder="admin@luxe.com" required></div>
-        <div class="form-group"><input type="password" id="adminPassword" placeholder="Password" required></div>
-        <button type="submit" class="login-btn">Login →</button>
-      </form>
-      <div class="demo-buttons"><button class="demo-btn" data-email="admin@luxe.com" data-password="admin123">👑 Admin Access</button></div>
-      <div class="back-link"><a href="../index.html">← Back to Store</a></div>
-    </div>
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../js/supabase-client.js"></script>
-  <script>
-    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('adminEmail').value;
-      const password = document.getElementById('adminPassword').value;
-      try {
-        const user = await window.loginUser(email, password);
-        if (user && user.role === 'admin') window.location.href = 'dashboard.html';
-        else { document.getElementById('errorMsg').textContent = 'Access denied'; document.getElementById('errorMsg').style.display = 'block'; }
-      } catch (error) { document.getElementById('errorMsg').textContent = error.message; document.getElementById('errorMsg').style.display = 'block'; }
-    });
-    document.querySelectorAll('.demo-btn').forEach(btn => {
-      btn.addEventListener('click', () => { document.getElementById('adminEmail').value = btn.dataset.email; document.getElementById('adminPassword').value = btn.dataset.password; document.getElementById('adminLoginForm').dispatchEvent(new Event('submit')); });
-    });
-  </script>
-</body>
-</html>
+// ============================================
+// SUPABASE CLIENT - COMPLETE WORKING VERSION
+// REPLACE WITH YOUR ACTUAL CREDENTIALS
+// ============================================
+
+// TODO: REPLACE THESE WITH YOUR SUPABASE CREDENTIALS
+const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';     // ← CHANGE THIS
+const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';                 // ← CHANGE THIS
+
+// Create Supabase client immediately
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+// ============================================
+// PRODUCTS
+// ============================================
+
+window.getProducts = async function() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('products')
+      .select('*')
+      .order('id', { ascending: true });
+    if (error) throw error;
+    return data || [];
+  } catch (error) {
+    console.error('Error fetching products:', error);
+    return [];
+  }
+};
+
+window.addProduct = async function(product) {
+  try {
+    const { data, error } = await supabaseClient
+      .from('products')
+      .insert([{
+        name: product.name,
+        price: parseInt(product.price),
+        description: product.description || '',
+        category: product.category,
+        image: product.image || ''
+      }])
+      .select();
+    if (error) throw error;
+    return data[0];
+  } catch (error) {
+    console.error('Error adding product:', error);
+    throw error;
+  }
+};
+
+window.updateProduct = async function(id, product) {
+  try {
+    const { data, error } = await supabaseClient
+      .from('products')
+      .update({
+        name: product.name,
+        price: parseInt(product.price),
+        description: product.description || '',
+        category: product.category,
+        image: product.image
+      })
+      .eq('id', id)
+      .select();
+    if (error) throw error;
+    return data[0];
+  } catch (error) {
+    console.error('Error updating product:', error);
+    throw error;
+  }
+};
+
+window.deleteProduct = async function(id) {
+  try {
+    const { error } = await supabaseClient
+      .from('products')
+      .delete()
+      .eq('id', id);
+    if (error) throw error;
+    return true;
+  } catch (error) {
+    console.error('Error deleting product:', error);
+    throw error;
+  }
+};
+
+// ============================================
+// ORDERS
+// ============================================
+
+window.getOrders = async function() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('orders')
+      .select('*')
+      .order('date', { ascending: false });
+    if (error) throw error;
+    return data || [];
+  } catch (error) {
+    console.error('Error fetching orders:', error);
+    return [];
+  }
+};
+
+window.updateOrderStatus = async function(id, status) {
+  try {
+    const { error } = await supabaseClient
+      .from('orders')
+      .update({ status: status })
+      .eq('id', id);
+    if (error) throw error;
+    return true;
+  } catch (error) {
+    console.error('Error updating order:', error);
+    throw error;
+  }
+};
+
+window.createOrder = async function(order) {
+  try {
+    const { data, error } = await supabaseClient
+      .from('orders')
+      .insert([{
+        customer: order.customer,
+        customer_email: order.customer_email || 'guest@example.com',
+        total: order.total,
+        items: order.items,
+        status: 'pending',
+        date: new Date().toISOString().split('T')[0]
+      }])
+      .select();
+    if (error) throw error;
+    return data[0];
+  } catch (error) {
+    console.error('Error creating order:', error);
+    throw error;
+  }
+};
+
+// ============================================
+// USERS & AUTH
+// ============================================
+
+window.loginUser = async function(email, password) {
+  try {
+    const { data, error } = await supabaseClient
+      .from('users')
+      .select('*')
+      .eq('email', email)
+      .eq('password', password)
+      .single();
+    
+    if (error || !data) {
+      throw new Error('Invalid email or password');
+    }
+    
+    const session = {
+      id: data.id,
+      email: data.email,
+      name: data.name,
+      role: data.role,
+      loginTime: new Date().toISOString()
+    };
+    
+    localStorage.setItem('luxe_current_user', JSON.stringify(session));
+    return session;
+  } catch (error) {
+    console.error('Login error:', error);
+    throw error;
+  }
+};
+
+window.getCurrentUser = function() {
+  const userStr = localStorage.getItem('luxe_current_user');
+  if (!userStr) return null;
+  try {
+    const user = JSON.parse(userStr);
+    const hoursDiff = (new Date() - new Date(user.loginTime)) / (1000 * 60 * 60);
+    if (hoursDiff > 24) {
+      localStorage.removeItem('luxe_current_user');
+      return null;
+    }
+    return user;
+  } catch (e) {
+    return null;
+  }
+};
+
+window.logoutUser = function() {
+  localStorage.removeItem('luxe_current_user');
+};
+
+window.getAllUsers = async function() {
+  try {
+    const { data, error } = await supabaseClient
+      .from('users')
+      .select('*')
+      .order('id', { ascending: true });
+    if (error) throw error;
+    return data || [];
+  } catch (error) {
+    console.error('Error fetching users:', error);
+    return [];
+  }
+};
+
+// For backward compatibility
+window.luxeDB = {
+  getProducts: window.getProducts,
+  addProduct: window.addProduct,
+  updateProduct: window.updateProduct,
+  deleteProduct: window.deleteProduct,
+  getOrders: window.getOrders,
+  updateOrderStatus: window.updateOrderStatus,
+  createOrder: window.createOrder,
+  loginUser: window.loginUser,
+  getCurrentUser: window.getCurrentUser,
+  logoutUser: window.logoutUser,
+  getAllUsers: window.getAllUsers
+};
+
+console.log('✅ Supabase client loaded. Functions available:', Object.keys(window).filter(k => k === 'loginUser' || k === 'getProducts' || k === 'getOrders'));
